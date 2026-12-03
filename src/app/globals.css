@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e8ecf0;
+  --foreground: #12161c;
+  --muted: #5c6673;
+  --surface: #f4f6f8;
+  --surface-elevated: #ffffff;
+  --line: #c8d0d9;
+  --steel: #1a2f3d;
+  --steel-deep: #0e1c26;
+  --accent: #c45c26;
+  --accent-soft: #e8a07a;
+  --brand-red: #c8102e;
+  --mist: #d5dde6;
+  --glow: rgba(196, 92, 38, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-line: var(--line);
+  --color-steel: var(--steel);
+  --color-steel-deep: var(--steel-deep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-brand-red: var(--brand-red);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, white);
+  color: var(--steel-deep);
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.mesh-bg {
+  background-color: var(--steel-deep);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(196, 92, 38, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(90, 140, 170, 0.18), transparent 50%),
+    linear-gradient(160deg, #0e1c26 0%, #1a2f3d 48%, #132430 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 48px,
+      rgba(255, 255, 255, 0.015) 48px,
+      rgba(255, 255, 255, 0.015) 49px
+    );
+}
+
+.panel-grid {
+  background-image:
+    linear-gradient(rgba(18, 22, 28, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 22, 28, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+.fade-up-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.fade-up-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.fade-up-delay-3 {
+  animation-delay: 0.36s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-media {
+  animation: kenBurns 18s ease-out forwards;
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.pulse-line {
+  animation: pulseLine 3.5s ease-in-out infinite;
+}
+
+@keyframes partnerMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.partner-marquee {
+  animation: partnerMarquee 42s linear infinite;
+}
+
+.partner-marquee-reverse {
+  animation: partnerMarquee 48s linear infinite reverse;
+}
+
+.partner-marquee:hover,
+.partner-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee,
+  .partner-marquee-reverse {
+    animation: none;
+  }
+}
