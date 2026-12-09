@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
+import { CabinetReveal } from "@/components/CabinetReveal";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { PageHero } from "@/components/PageHero";
@@ -59,31 +60,32 @@ export default function CabinetSolutionsPage() {
             description="Reliable power distribution and battery backup, rapid deployment formats, and purpose-built fiber enclosures — adaptable to every infrastructure requirement."
           />
         </FadeIn>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {cabinets.map((cabinet, index) => (
-            <FadeIn key={cabinet.slug} delay={index * 60}>
-              <article className="flex h-full flex-col border border-line bg-surface-elevated p-7">
-                <h3 className="font-display text-xl font-semibold text-steel">
-                  {cabinet.name}
-                </h3>
-                <p className="mt-2 text-sm font-medium text-accent">
-                  {cabinet.tagline}
-                </p>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
-                  {cabinet.description}
-                </p>
-                {cabinet.slug === "safe" ? (
-                  <Link
-                    href="/cabinet-solutions/safe"
-                    className="mt-6 inline-flex text-sm font-semibold text-accent"
-                  >
-                    Learn more →
-                  </Link>
-                ) : null}
-              </article>
-            </FadeIn>
+        <CabinetReveal>
+          {cabinets.map((cabinet) => (
+            <article
+              key={cabinet.slug}
+              className="flex h-full flex-col rounded-md border border-line border-t-2 border-t-accent/60 bg-surface-elevated p-6 shadow-sm sm:p-7"
+            >
+              <h3 className="font-display text-xl font-semibold text-steel">
+                {cabinet.name}
+              </h3>
+              <p className="mt-2 text-sm font-medium text-accent">
+                {cabinet.tagline}
+              </p>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
+                {cabinet.description}
+              </p>
+              {cabinet.slug === "safe" ? (
+                <Link
+                  href="/cabinet-solutions/safe"
+                  className="mt-6 inline-flex text-sm font-semibold text-accent"
+                >
+                  Learn more →
+                </Link>
+              ) : null}
+            </article>
           ))}
-        </div>
+        </CabinetReveal>
 
         <FadeIn delay={120}>
           <div className="mt-10 border border-line bg-background p-7 md:p-10">
