@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -42,7 +42,7 @@ export default function MonitorPage() {
       <PageHero
         eyebrow="Cratus MONITOR"
         title="Intelligent dashboard for power and security management"
-        description="Designed to integrate with Cratus SAFE for live tracking, instant alerts and remote access — total visibility over protected assets."
+        description="Designed to integrate with Cratus SAFE for live tracking, instant alerts and remote access, with total visibility over protected assets."
       >
         <Button href="/request-a-meeting">Schedule a Meeting</Button>
       </PageHero>
@@ -53,7 +53,7 @@ export default function MonitorPage() {
             <SectionHeading
               eyebrow="Software Layer"
               title="Protecting your power with smart security and real-time monitoring"
-              description="Cratus MONITOR enhances operational efficiency with custom reporting, analytics and automated maintenance notifications — while giving NOC teams the control they need."
+              description="Cratus MONITOR enhances operational efficiency with custom reporting, analytics and automated maintenance notifications, while giving NOC teams the control they need."
             />
           </FadeIn>
           <FadeIn delay={100}>

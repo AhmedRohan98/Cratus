@@ -25,7 +25,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-deep/95 backdrop-blur-md transition-shadow duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-steel-deep/95 backdrop-blur-md transition-shadow duration-300 ${
         scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.25)]" : ""
       }`}
     >

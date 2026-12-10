@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -65,7 +65,7 @@ export default function SafePage() {
         <FadeIn>
           <SectionHeading
             title="Built into every armored cabinet"
-            description="Multi-layered protection, smart detection and real-time control — engineered as one system."
+            description="Multi-layered protection, smart detection and real-time control, engineered as one system."
           />
         </FadeIn>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -106,7 +106,7 @@ export default function SafePage() {
 
       <CtaBanner
         heading="Specify Cratus SAFE for your sites"
-        text="Share battery types, rectifier specs and site conditions — we’ll engineer the protection stack to match."
+        text="Share battery types, rectifier specs and site conditions. We’ll engineer the protection stack to match."
       />
     </>
   );

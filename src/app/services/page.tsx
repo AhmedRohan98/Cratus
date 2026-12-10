@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -41,7 +41,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Engineering, manufacturing and delivery as one partnership"
-        description="Cratus supports operators and infrastructure partners from specification through rollout and ongoing monitoring — not just product supply."
+        description="Cratus supports operators and infrastructure partners from specification through rollout and ongoing monitoring, not just product supply."
       >
         <Button href="/request-a-meeting">Schedule a Meeting</Button>
       </PageHero>
@@ -97,7 +97,7 @@ export default function ServicesPage() {
 
       <CtaBanner
         heading="Plan your next rollout with Cratus"
-        text="Frame agreements, custom builds, or monitoring integration — start with a conversation."
+        text="Frame agreements, custom builds, or monitoring integration. Start with a conversation."
       />
     </>
   );

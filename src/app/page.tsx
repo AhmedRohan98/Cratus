@@ -1,10 +1,11 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { FigureStrip } from "@/components/FigureStrip";
 import { Logo } from "@/components/Logo";
 import { PartnerStrip } from "@/components/PartnerStrip";
+import { PresenceMap } from "@/components/PresenceMap";
 import { Section, SectionHeading } from "@/components/Section";
 import {
   advancedCards,
@@ -59,7 +60,7 @@ export default function HomePage() {
         <div className="pulse-line absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/80 to-transparent" />
       </section>
 
-      {/* Key figures — interactive stats bar */}
+      {/* Key figures / interactive stats bar */}
       <section className="bg-[#f7f8fa] py-10 md:py-12">
         <div className="mx-auto max-w-[1258px] px-5 lg:px-8">
           <FigureStrip figures={keyFigures} />
@@ -122,7 +123,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               title="Advanced Protection for Power and Telecom Infrastructure"
-              description="Hardened cabinets and intelligent monitoring — designed as one system for critical outdoor sites."
+              description="Hardened cabinets and intelligent monitoring, designed as one system for critical outdoor sites."
             />
             <Button href="/request-a-meeting" variant="ghost">
               Schedule a Meeting
@@ -162,7 +163,7 @@ export default function HomePage() {
             light
             eyebrow="How It Works"
             title="Six layers of advanced security"
-            description="Built on six layers of advanced security that protect critical power infrastructure from theft and tampering. Drill-resistant and flame-proof materials, a triple-locking mechanism, and reinforced structural integrity withstand forced entry — while vibration sensors, real-time alerts, emergency hooter, torch sensor, keyless entry and emergency exhaust provide proactive protection."
+            description="Built on six layers of advanced security that protect critical power infrastructure from theft and tampering. Drill-resistant and flame-proof materials, a triple-locking mechanism, and reinforced structural integrity withstand forced entry, while vibration sensors, real-time alerts, emergency hooter, torch sensor, keyless entry and emergency exhaust provide proactive protection."
           />
         </FadeIn>
 
@@ -232,6 +233,8 @@ export default function HomePage() {
           </div>
         </FadeIn>
       </section>
+
+      <PresenceMap />
 
       <CtaBanner />
     </>

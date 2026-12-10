@@ -1,6 +1,6 @@
-# Cratus Website
+﻿# Cratus Website
 
-Company-focused multi-page website for Cratus — cabinet manufacturers and critical infrastructure protection.
+Company-focused multi-page website for Cratus, cabinet manufacturers and critical infrastructure protection.
 
 ## Stack
 
@@ -10,16 +10,16 @@ Company-focused multi-page website for Cratus — cabinet manufacturers and crit
 
 ## Pages
 
-- `/` — Home
-- `/about` — About Us
-- `/cabinet-solutions` — Cabinet Solutions
-- `/cabinet-solutions/safe` — Cratus SAFE
-- `/cabinet-solutions/monitor` — Cratus MONITOR
-- `/services` — Services
-- `/projects` — Projects
-- `/faq` — FAQ
-- `/contact` — Contact
-- `/request-a-meeting` — Schedule a Meeting
+- `/` - Home
+- `/about` - About Us
+- `/cabinet-solutions` - Cabinet Solutions
+- `/cabinet-solutions/safe` - Cratus SAFE
+- `/cabinet-solutions/monitor` - Cratus MONITOR
+- `/services` - Services
+- `/projects` - Projects
+- `/faq` - FAQ
+- `/contact` - Contact
+- `/request-a-meeting` - Schedule a Meeting
 
 ## Develop
 

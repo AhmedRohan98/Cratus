@@ -9,11 +9,12 @@
   --line: #c8d0d9;
   --steel: #1a2f3d;
   --steel-deep: #0e1c26;
-  --accent: #c45c26;
-  --accent-soft: #e8a07a;
+  --accent: #c8102e;
+  --accent-soft: #f07187;
   --brand-red: #c8102e;
+  --brand-deep: #0e1c26;
   --mist: #d5dde6;
-  --glow: rgba(196, 92, 38, 0.18);
+  --glow: rgba(200, 16, 46, 0.18);
 }
 
 @theme inline {
@@ -28,6 +29,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-brand-red: var(--brand-red);
+  --color-brand-deep: var(--brand-deep);
   --color-mist: var(--mist);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
@@ -60,7 +62,7 @@ body {
 .mesh-bg {
   background-color: var(--steel-deep);
   background-image:
-    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(196, 92, 38, 0.22), transparent 55%),
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(200, 16, 46, 0.22), transparent 55%),
     radial-gradient(ellipse 70% 50% at 85% 10%, rgba(90, 140, 170, 0.18), transparent 50%),
     linear-gradient(160deg, #0e1c26 0%, #1a2f3d 48%, #132430 100%),
     repeating-linear-gradient(

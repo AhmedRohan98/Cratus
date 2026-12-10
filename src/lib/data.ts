@@ -1,6 +1,7 @@
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
+  { href: "/team", label: "Our Team" },
   { href: "/cabinet-solutions", label: "Cabinet Solutions" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
@@ -86,46 +87,64 @@ export const platformCards = [
 
 export const cabinets = [
   {
+    slug: "safe",
+    name: "Cratus SAFE Anti-Theft",
+    label: "Anti-Theft",
+    tagline: "Six-layer theft protection for critical power assets.",
+    description:
+      "Drill-resistant and flame-proof materials, triple-locking, reinforced structure, vibration sensors, real-time alerts, hooter, torch sensor, keyless entry, and emergency exhaust.",
+    image: "/cabinets/safe.png",
+    href: "/cabinet-solutions/safe",
+  },
+  {
     slug: "standard-battery",
     name: "Standard Battery Cabinet",
+    label: "Battery",
     tagline: "Reliable backup power for seamless telecom operations.",
     description:
       "Durable GI sheet construction with a modular design, fire-retardant insulation, built-in HVAC, a compact footprint, and front access for simplified maintenance.",
+    image: "/cabinets/standard-battery.png",
+    href: "/cabinet-solutions",
   },
   {
     slug: "standard-power",
     name: "Standard Power Cabinet",
+    label: "Power",
     tagline: "Efficient power distribution with built-in protection.",
     description:
       "High-efficiency power distribution with integrated surge protection, a scalable design, IP65 rating, long operational life, and remote monitoring support.",
+    image: "/cabinets/standard-power.png",
+    href: "/cabinet-solutions",
   },
   {
     slug: "stackable",
     name: "Stackable Cabinet",
+    label: "Stackable",
     tagline: "Flexible, space-saving design that grows with your needs.",
     description:
       "Modular stacking for space efficiency, battery and equipment storage, expandable capacity, cable management, and quick installation or relocation.",
+    image: "/cabinets/stackable.png",
+    href: "/cabinet-solutions",
   },
   {
     slug: "prefabricated",
     name: "PreFabricated Cabinet",
+    label: "PreFabricated",
     tagline: "Quick-deploy, weatherproof solution for any environment.",
     description:
       "Arrives fully assembled to reduce install time and labour, with customisable internals, integrated thermal management, and a robust design for remote and harsh sites.",
+    image: "/cabinets/prefabricated.png",
+    href: "/cabinet-solutions",
   },
   {
     slug: "ftth",
     name: "Fiber to The Home Cabinet",
+    label: "FTTH",
     tagline: "Purpose-built fiber distribution for last-mile broadband.",
     description:
-      "Outdoor street-side and premises enclosures for optical splitters, patch panels, and fiber termination — weatherproof, anti-theft reinforced, and field-ready.",
-  },
-  {
-    slug: "safe",
-    name: "Cratus SAFE Anti-Theft",
-    tagline: "Six-layer theft protection for critical power assets.",
-    description:
-      "Drill-resistant and flame-proof materials, triple-locking, reinforced structure, vibration sensors, real-time alerts, hooter, torch sensor, keyless entry, and emergency exhaust.",
+      "Outdoor street-side and premises enclosures for optical splitters, patch panels, and fiber termination. Weatherproof, anti-theft reinforced, and field-ready.",
+    image: "/cabinets/ftth.png",
+    href: "/cabinet-solutions",
   },
 ] as const;
 
@@ -133,7 +152,7 @@ export const services = [
   {
     title: "Custom Enclosure Engineering",
     description:
-      "We design cabinets to your battery type, rectifier specs, footprint, and site conditions — from standard builds to fully bespoke armored systems.",
+      "We design cabinets to your battery type, rectifier specs, footprint, and site conditions, from standard builds to fully bespoke armored systems.",
   },
   {
     title: "Manufacturing & Quality Assurance",
@@ -166,7 +185,7 @@ export const projects = [
   {
     client: "Telenor Pakistan",
     title: "Standard & Anti-Theft Battery Cabinets",
-    status: "2019 – Active",
+    status: "Active since 2019",
     brief:
       "Eight-year frame agreement for proprietary standard and anti-theft battery cabinet manufacturing, supply, and installation.",
     region: "Pakistan",
@@ -174,15 +193,15 @@ export const projects = [
   {
     client: "Jazz Pakistan",
     title: "Anti-Theft Battery Cabinets",
-    status: "2019 – Active",
+    status: "Active since 2019",
     brief:
       "Seven-year frame agreement for supply and installation of proprietary anti-theft battery cabinets.",
     region: "Pakistan",
   },
   {
-    client: "PTCL–Ufone Pakistan",
+    client: "PTCL-Ufone Pakistan",
     title: "Anti-Theft Cabinets",
-    status: "2022 – Active",
+    status: "Active since 2022",
     brief:
       "Three-year frame agreement for supply and installation of proprietary theft-resistance cabinets.",
     region: "Pakistan",
@@ -190,7 +209,7 @@ export const projects = [
   {
     client: "Engro Enfrashare",
     title: "Armored Battery & Power Cabinets",
-    status: "2022 – Active",
+    status: "Active since 2022",
     brief:
       "Four-year frame agreement for proprietary armored battery and power cabinet supply and installation.",
     region: "Pakistan",
@@ -214,7 +233,7 @@ export const projects = [
   {
     client: "Infralectric",
     title: "Anti-Theft Cabinets",
-    status: "2022 – Active",
+    status: "Active since 2022",
     brief:
       "Five-year frame agreement for proprietary theft-resistance cabinets.",
     region: "Pakistan",
@@ -222,7 +241,7 @@ export const projects = [
   {
     client: "REON Energy",
     title: "Standard & Anti-Theft Cabinets",
-    status: "2022 – Active",
+    status: "Active since 2022",
     brief:
       "Two-year frame agreement for standard and proprietary anti-theft battery cabinets.",
     region: "Pakistan",
@@ -230,7 +249,7 @@ export const projects = [
   {
     client: "ATL Pakistan",
     title: "Standard Battery & Power Cabinets",
-    status: "2022 – Active",
+    status: "Active since 2022",
     brief: "Supply of standard battery and power cabinets for critical sites.",
     region: "Pakistan",
   },
@@ -267,18 +286,18 @@ export const faqs = [
   {
     question: "Can I customize security settings based on my needs?",
     answer:
-      "Yes. Cratus systems support custom security configurations — access permissions, sensitivity levels, and integration with existing monitoring platforms.",
+      "Yes. Cratus systems support custom security configurations including access permissions, sensitivity levels, and integration with existing monitoring platforms.",
   },
   {
     question: "Is Cratus suitable for small businesses or only large enterprises?",
     answer:
-      "Cratus solutions are scalable — from individual industrial sites to large-scale telecom and energy infrastructures.",
+      "Cratus solutions are scalable, from individual industrial sites to large-scale telecom and energy infrastructures.",
   },
   {
     question:
       "What is the difference between an anti-theft cabinet and a standard electrical cabinet?",
     answer:
-      "A standard cabinet focuses on containment and environmental protection. An anti-theft cabinet adds physical hardening — reinforced steel, drill-resistant panels, multi-point locks — plus electronic detection such as vibration sensors and alarms. Cratus combines both in one enclosure.",
+      "A standard cabinet focuses on containment and environmental protection. An anti-theft cabinet adds physical hardening such as reinforced steel, drill-resistant panels, and multi-point locks, plus electronic detection such as vibration sensors and alarms. Cratus combines both in one enclosure.",
   },
   {
     question: "Are Cratus anti-theft cabinets suitable for outdoor use?",
@@ -288,7 +307,7 @@ export const faqs = [
   {
     question: "Can I customise the size and configuration of an anti-theft cabinet?",
     answer:
-      "Absolutely. Share your battery type, rectifier specifications, and site requirements — we manufacture to custom dimensions and internal layouts.",
+      "Absolutely. Share your battery type, rectifier specifications, and site requirements. We manufacture to custom dimensions and internal layouts.",
   },
   {
     question: "How quickly can anti-theft cabinets be installed?",
@@ -306,7 +325,7 @@ export const values = [
   {
     title: "Engineered Security",
     description:
-      "Physical hardening and intelligent detection designed together — not bolted on as an afterthought.",
+      "Physical hardening and intelligent detection designed together, not bolted on as an afterthought.",
   },
   {
     title: "Field-Proven Delivery",
@@ -332,3 +351,94 @@ export const offices = [
 ] as const;
 
 export const contactEmail = "Info@cratus.uk";
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  featured: boolean;
+  socials?: {
+    linkedin?: string;
+    x?: string;
+    facebook?: string;
+    instagram?: string;
+  };
+};
+
+/** Core team shown in the Meet The Team circle (keep roughly 7–10 people). */
+export const teamMembers: TeamMember[] = [
+  {
+    id: "1",
+    name: "Sara Malik",
+    role: "Managing Director",
+    bio: "Leads Cratus with a focus on operator partnerships, quality systems, and expanding protected sites across telecom and energy networks.",
+    image: "https://i.pravatar.cc/320?img=47",
+    featured: true,
+    socials: { linkedin: "#", x: "#" },
+  },
+  {
+    id: "2",
+    name: "Ahmed Rohan",
+    role: "Commercial Director, UK",
+    bio: "Owns UK commercial strategy and frame-agreement conversations with infrastructure partners across EMEA.",
+    image: "https://i.pravatar.cc/320?img=12",
+    featured: true,
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
+  },
+  {
+    id: "3",
+    name: "Hassan Raza",
+    role: "Head of Engineering",
+    bio: "Designs enclosure structures, lock systems, and sensor stacks that hold up in remote outdoor conditions.",
+    image: "https://i.pravatar.cc/320?img=33",
+    featured: true,
+    socials: { linkedin: "#", facebook: "#" },
+  },
+  {
+    id: "4",
+    name: "Amina Khan",
+    role: "Operations Lead",
+    bio: "Runs manufacturing throughput and multi-site rollout schedules so cabinets arrive ready for field install.",
+    image: "https://i.pravatar.cc/320?img=32",
+    featured: true,
+    socials: { linkedin: "#", instagram: "#" },
+  },
+  {
+    id: "5",
+    name: "Omar Siddiqui",
+    role: "Product & Monitoring",
+    bio: "Shapes Cratus MONITOR workflows for NOC teams, from live alerts to remote access and maintenance reporting.",
+    image: "https://i.pravatar.cc/320?img=15",
+    featured: true,
+    socials: { linkedin: "#", x: "#" },
+  },
+  {
+    id: "6",
+    name: "Nadia Farooq",
+    role: "Quality Assurance",
+    bio: "Owns IP testing, weld integrity, and security validation before every cabinet leaves the Islamabad facility.",
+    image: "https://i.pravatar.cc/320?img=20",
+    featured: true,
+    socials: { linkedin: "#", facebook: "#" },
+  },
+  {
+    id: "7",
+    name: "Bilal Ahmed",
+    role: "Field Deployment",
+    bio: "Coordinates plug-and-play installs with operator crews and keeps large outdoor rollouts on schedule.",
+    image: "https://i.pravatar.cc/320?img=68",
+    featured: true,
+    socials: { linkedin: "#", x: "#" },
+  },
+  {
+    id: "8",
+    name: "Elena Rossi",
+    role: "Customer Success",
+    bio: "Supports partners after handover with training, spare parts planning, and ongoing monitoring onboarding.",
+    image: "https://i.pravatar.cc/320?img=49",
+    featured: true,
+    socials: { linkedin: "#", instagram: "#" },
+  },
+];

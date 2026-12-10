@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { contactEmail, navLinks, offices } from "@/lib/data";
 import { Logo } from "./Logo";
 
@@ -10,7 +10,7 @@ export function Footer() {
           <Logo size="md" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
             Cabinet manufacturers and enclosure experts for critical
-            infrastructure — standard, armored, anti-theft, and how you envision.
+            infrastructure: standard, armored, anti-theft, and how you envision.
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -31,7 +31,7 @@ export default function FaqPage() {
           <SectionHeading
             eyebrow="Common Questions"
             title="Clarity before you specify"
-            description="From weather ratings to rollout speed — practical answers from the field."
+            description="From weather ratings to rollout speed: practical answers from the field."
           />
         </FadeIn>
         <div className="mt-10">

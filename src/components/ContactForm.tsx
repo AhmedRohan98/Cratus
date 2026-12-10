@@ -77,7 +77,7 @@ export function ContactForm({ intent = "contact" }: ContactFormProps) {
       </label>
       <button
         type="submit"
-        className="mt-2 inline-flex items-center justify-center rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#a84c1e]"
+        className="mt-2 inline-flex items-center justify-center rounded-sm bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#a00d26]"
       >
         {intent === "meeting" ? "Request Meeting" : "Send Message"}
       </button>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -9,7 +9,7 @@ import { offices, values } from "@/lib/data";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Cratus — cabinet manufacturers and critical infrastructure protection specialists serving telecom, energy and industrial deployments worldwide.",
+    "Learn about Cratus, cabinet manufacturers and critical infrastructure protection specialists serving telecom, energy and industrial deployments worldwide.",
 };
 
 const timeline = [
@@ -23,7 +23,7 @@ const timeline = [
   },
   {
     year: "Platform",
-    text: "Physical hardening evolved into an integrated platform — SAFE, SECURE, LOCK, CLIMATE and MONITOR — spanning enclosures and intelligence.",
+    text: "Physical hardening evolved into an integrated platform (SAFE, SECURE, LOCK, CLIMATE and MONITOR) spanning enclosures and intelligence.",
   },
   {
     year: "Today",
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <p className="mt-5 text-muted leading-relaxed">
               From standard battery cabinets to six-layer anti-theft systems and
               fully bespoke armored enclosures, every Cratus product is shaped
-              by field realities — remote sites, harsh climates, and the need
+              by field realities: remote sites, harsh climates, and the need
               for NOC-ready visibility.
             </p>
           </FadeIn>
@@ -126,7 +126,7 @@ export default function AboutPage() {
             light
             eyebrow="Global Footprint"
             title="UK presence. Manufacturing strength. Regional delivery."
-            description="Commercial reach from the United Kingdom, fabrication and field capability from Islamabad — built for operators who need reliable partners, not one-off suppliers."
+            description="Commercial reach from the United Kingdom, fabrication and field capability from Islamabad, built for operators who need reliable partners, not one-off suppliers."
           />
         </FadeIn>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -147,7 +147,7 @@ export default function AboutPage() {
 
       <CtaBanner
         heading="Build with a partner who understands the site"
-        text="Tell us about your network, energy assets, or industrial deployment — we’ll shape the enclosure and monitoring approach together."
+        text="Tell us about your network, energy assets, or industrial deployment. We’ll shape the enclosure and monitoring approach together."
       />
     </>
   );

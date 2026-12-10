@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Source_Sans_3, Syne } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -18,7 +18,7 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "Cratus — Smart Theft Resistance Cabinets",
+    default: "Cratus | Smart Theft Resistance Cabinets",
     template: "%s | Cratus",
   },
   description:
