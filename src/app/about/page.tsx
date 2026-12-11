@@ -62,10 +62,12 @@ export default function AboutPage() {
               className="min-h-[320px] border border-line bg-steel"
               style={{
                 backgroundImage:
-                  "linear-gradient(160deg, rgba(14,28,38,0.2), rgba(14,28,38,0.75)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1600&q=80')",
+                  "linear-gradient(160deg, rgba(14,28,38,0.15), rgba(14,28,38,0.55)), url('/facility/fabrication.jpg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
+              role="img"
+              aria-label="Technicians fabricating cabinets at the Cratus facility"
             />
           </FadeIn>
         </div>

@@ -7,6 +7,9 @@ import { Logo } from "@/components/Logo";
 import { PartnerStrip } from "@/components/PartnerStrip";
 import { PresenceMap } from "@/components/PresenceMap";
 import { Section, SectionHeading } from "@/components/Section";
+import { FacilitySection } from "@/components/FacilitySection";
+import { UpdateCard } from "@/components/UpdateCard";
+import { updates } from "@/lib/updates";
 import {
   advancedCards,
   keyFigures,
@@ -235,6 +238,23 @@ export default function HomePage() {
       </section>
 
       <PresenceMap />
+
+      <FacilitySection />
+
+      <Section id="updates" tone="surface" className="scroll-mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <SectionHeading
+            title="Cratus Updates"
+            description="Product stories, photo galleries, news and events from Cratus."
+          />
+          <Button href="/updates" variant="ghost">View all updates</Button>
+        </div>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {updates.slice(0, 3).map((update) => (
+            <li key={update.slug}><UpdateCard update={update} /></li>
+          ))}
+        </ul>
+      </Section>
 
       <CtaBanner />
     </>

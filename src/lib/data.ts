@@ -1,13 +1,37 @@
-export const navLinks = [
+export type NavChild = {
+  href: string;
+  label: string;
+  description?: string;
+};
+
+export type NavLink = {
+  href: string;
+  label: string;
+  children?: readonly NavChild[];
+};
+
+export const cabinetSolutionLinks = [
+  { href: "/cabinet-solutions/monitor", label: "Monitoring", description: "Live alerts and remote site management" },
+  { href: "/cabinet-solutions/radio-solutions", label: "Radio Solutions", description: "Enclosures and mounts for radio sites" },
+  { href: "/cabinet-solutions/smart-city", label: "Smart City", description: "Secure cabinets for connected public infrastructure" },
+  { href: "/cabinet-solutions/fibers", label: "Fibers", description: "Fiber distribution and last-mile broadband" },
+  { href: "/cabinet-solutions/rru", label: "RRU", description: "Protection for remote radio units" },
+] as const satisfies readonly NavChild[];
+
+export const navLinks: readonly NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/team", label: "Our Team" },
-  { href: "/cabinet-solutions", label: "Cabinet Solutions" },
+  {
+    href: "/cabinet-solutions",
+    label: "Our Solutions",
+    children: cabinetSolutionLinks,
+  },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
-] as const;
+];
 
 export const keyFigures = [
   { value: 9, suffix: "+", label: "Years of Experience" },
@@ -21,6 +45,24 @@ export const reachFigures = [
   { value: 9, suffix: "+", label: "Trusted Partners" },
   { value: 1, suffix: "", label: "Manufacturing Facilities" },
   { value: 2, suffix: "", label: "Global Offices" },
+] as const;
+
+export const facilityImages = [
+  {
+    src: "/facility/floor.jpg",
+    alt: "Wide view of the Cratus manufacturing floor with cabinet assembly lines",
+    caption: "Fabrication floor",
+  },
+  {
+    src: "/facility/fabrication.jpg",
+    alt: "Technicians welding and assembling Cratus cabinets on the production line",
+    caption: "Precision fabrication",
+  },
+  {
+    src: "/facility/tour.jpg",
+    alt: "Leadership touring the Cratus manufacturing facility",
+    caption: "Facility tour",
+  },
 ] as const;
 
 export const protectionFeatures = [
@@ -93,7 +135,7 @@ export const cabinets = [
     tagline: "Six-layer theft protection for critical power assets.",
     description:
       "Drill-resistant and flame-proof materials, triple-locking, reinforced structure, vibration sensors, real-time alerts, hooter, torch sensor, keyless entry, and emergency exhaust.",
-    image: "/cabinets/safe.png",
+    image: "/cabinets/safe-antitheft.png",
     href: "/cabinet-solutions/safe",
   },
   {
@@ -376,11 +418,11 @@ export const teamMembers: TeamMember[] = [
     bio: "Leads Cratus with a focus on operator partnerships, quality systems, and expanding protected sites across telecom and energy networks.",
     image: "https://i.pravatar.cc/320?img=47",
     featured: true,
-    socials: { linkedin: "#", x: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "2",
-    name: "Ahmed Rohan",
+    name: "Sajid Zafar",
     role: "Commercial Director, UK",
     bio: "Owns UK commercial strategy and frame-agreement conversations with infrastructure partners across EMEA.",
     image: "https://i.pravatar.cc/320?img=12",
@@ -394,7 +436,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Designs enclosure structures, lock systems, and sensor stacks that hold up in remote outdoor conditions.",
     image: "https://i.pravatar.cc/320?img=33",
     featured: true,
-    socials: { linkedin: "#", facebook: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "4",
@@ -403,7 +445,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Runs manufacturing throughput and multi-site rollout schedules so cabinets arrive ready for field install.",
     image: "https://i.pravatar.cc/320?img=32",
     featured: true,
-    socials: { linkedin: "#", instagram: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "5",
@@ -412,7 +454,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Shapes Cratus MONITOR workflows for NOC teams, from live alerts to remote access and maintenance reporting.",
     image: "https://i.pravatar.cc/320?img=15",
     featured: true,
-    socials: { linkedin: "#", x: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "6",
@@ -421,7 +463,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Owns IP testing, weld integrity, and security validation before every cabinet leaves the Islamabad facility.",
     image: "https://i.pravatar.cc/320?img=20",
     featured: true,
-    socials: { linkedin: "#", facebook: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "7",
@@ -430,7 +472,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Coordinates plug-and-play installs with operator crews and keeps large outdoor rollouts on schedule.",
     image: "https://i.pravatar.cc/320?img=68",
     featured: true,
-    socials: { linkedin: "#", x: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
   {
     id: "8",
@@ -439,6 +481,6 @@ export const teamMembers: TeamMember[] = [
     bio: "Supports partners after handover with training, spare parts planning, and ongoing monitoring onboarding.",
     image: "https://i.pravatar.cc/320?img=49",
     featured: true,
-    socials: { linkedin: "#", instagram: "#" },
+    socials: { linkedin: "https://www.linkedin.com/in/ahmed-rohan/" },
   },
 ];

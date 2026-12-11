@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import Image from "next/image";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
@@ -38,16 +39,14 @@ export default function SafePage() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
           <FadeIn>
             <SectionHeading
               eyebrow="Physical + Intelligent"
               title="Hardened where it matters. Alert when it counts."
               description="Drill-resistant and flame-proof materials, a triple-locking mechanism, and reinforced structure withstand forced entry. Vibration sensors, real-time alerts, emergency hooter, torch sensor, keyless entry and emergency exhaust provide proactive protection."
             />
-          </FadeIn>
-          <FadeIn delay={100}>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {layers.map((layer) => (
                 <li
                   key={layer}
@@ -57,6 +56,18 @@ export default function SafePage() {
                 </li>
               ))}
             </ul>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <div className="relative mx-auto flex max-w-lg items-center justify-center">
+              <Image
+                src="/cabinets/safe-antitheft.png"
+                alt="Cratus SAFE anti-theft armored cabinet with door open"
+                width={935}
+                height={935}
+                className="h-auto w-full object-contain"
+                priority
+              />
+            </div>
           </FadeIn>
         </div>
       </Section>
