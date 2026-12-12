@@ -1,11 +1,11 @@
 ﻿import Link from "next/link";
-import { contactEmail, navLinks, offices } from "@/lib/data";
+import { cabinetSolutionLinks, contactEmail, footerLinks, offices } from "@/lib/data";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-steel-deep text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:px-8">
         <div>
           <Logo size="md" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
@@ -19,7 +19,7 @@ export function Footer() {
             Explore
           </h3>
           <ul className="mt-4 space-y-2">
-            {navLinks.map((link) => (
+            {footerLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -29,14 +29,21 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/request-a-meeting"
-                className="text-sm text-white/70 transition hover:text-white"
-              >
-                Schedule a Meeting
-              </Link>
-            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">
+            Solutions
+          </h3>
+          <ul className="mt-4 space-y-2">
+            {cabinetSolutionLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-sm text-white/70 transition hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

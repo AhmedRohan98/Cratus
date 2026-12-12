@@ -29,15 +29,6 @@ function SolutionsDropdown({
   const panelId = useId();
   const open = mode !== "closed";
   const active = isActivePath(pathname, link.href);
-  const destinations = [
-    {
-      href: link.href,
-      label: "Solutions overview",
-      description: "Explore the full cabinet range",
-    },
-    ...(link.children ?? []),
-  ];
-
   useEffect(() => {
     if (!open) return;
     const closeOnOutsidePress = (event: PointerEvent) => {
@@ -77,8 +68,8 @@ function SolutionsDropdown({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setMode((current) => current === "pinned" ? "closed" : "pinned")}
-        className={`flex items-center gap-2 rounded-md px-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft ${
-          mobile ? "w-full justify-between py-3 text-base" : "whitespace-nowrap py-2 text-sm"
+        className={`flex items-center gap-2 rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft ${
+          mobile ? "w-full justify-between px-3 py-3 text-base" : "whitespace-nowrap px-2 py-2 text-sm xl:px-3"
         } ${open || active ? "bg-white/8 text-accent-soft" : "text-white/85 hover:bg-white/5 hover:text-white"}`}
       >
         {link.label}
@@ -98,11 +89,10 @@ function SolutionsDropdown({
         <ul className={`grid gap-1.5 rounded-xl border border-white/12 bg-steel-deep p-2 ${
           mobile ? "bg-white/4" : "grid-cols-2 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
         }`}>
-          {destinations.map((destination, index) => {
-            const overview = index === 0;
+          {link.children?.map((destination) => {
             const selected = pathname === destination.href;
             return (
-              <li key={destination.href} className={overview ? "col-span-full" : ""}>
+              <li key={destination.href}>
                 <Link
                   href={destination.href}
                   aria-current={selected ? "page" : undefined}
@@ -110,19 +100,17 @@ function SolutionsDropdown({
                     setMode("closed");
                     onSelect?.();
                   }}
-                  className={`group flex h-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft ${
-                    overview ? "border border-accent/35 bg-accent/12 hover:bg-accent/20" : "hover:bg-white/8"
-                  } ${selected ? "ring-1 ring-inset ring-accent-soft/60" : ""}`}
+                  className={`group flex h-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft hover:bg-white/8 ${selected ? "ring-1 ring-inset ring-accent-soft/60" : ""}`}
                 >
                   <span>
-                    <span className={`block text-sm font-semibold ${overview || selected ? "text-accent-soft" : ""}`}>
+                    <span className={`block text-sm font-semibold ${selected ? "text-accent-soft" : ""}`}>
                       {destination.label}
                     </span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-white/65">
                       {destination.description}
                     </span>
                   </span>
-                  <span aria-hidden="true" className={`shrink-0 text-accent-soft ${overview || selected ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
+                  <span aria-hidden="true" className={`shrink-0 text-accent-soft ${selected ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
                     →
                   </span>
                 </Link>
@@ -159,25 +147,24 @@ export function Header() {
         scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.25)]" : ""
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         <div className="relative z-10">
           <Logo priority />
         </div>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const active = isActivePath(pathname, link.href);
             if (link.children?.length) {
-              return (
-                <SolutionsDropdown key={`${link.href}:${pathname}`} link={link} pathname={pathname} />
-              );
+              return <SolutionsDropdown key={link.href + pathname} link={link} pathname={pathname} />;
             }
+            const active = isActivePath(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-sm px-3 py-2 text-sm transition-colors ${
-                  active ? "text-brand-red" : "text-white/75 hover:text-white"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`rounded-sm px-2 py-2 text-sm whitespace-nowrap xl:px-3 transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft ${
+                  active ? "bg-white/8 text-accent-soft" : "text-white/80 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -186,14 +173,17 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
-          <Button href="/request-a-meeting">Schedule a Meeting</Button>
+        <div className="hidden justify-self-end lg:block">
+          <Button href="/request-a-meeting" className="whitespace-nowrap">
+            Schedule a Meeting
+          </Button>
         </div>
 
         <button
           type="button"
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           className="relative z-10 flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-sm border border-white/30 text-white lg:hidden"
           onClick={() => setOpen((value) => !value)}
         >
@@ -212,12 +202,12 @@ export function Header() {
       <div
         className={`max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-steel-deep lg:hidden ${open ? "block" : "hidden"}`}
       >
-        <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
+        <nav id="mobile-navigation" aria-label="Main navigation" className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
           {navLinks.map((link) => {
             if (link.children?.length) {
               return (
                 <SolutionsDropdown
-                  key={`${link.href}:${pathname}:${open}`}
+                  key={link.href + pathname + open}
                   link={link}
                   pathname={pathname}
                   onSelect={() => setOpen(false)}
@@ -225,22 +215,24 @@ export function Header() {
                 />
               );
             }
-
+            const active = isActivePath(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-sm px-3 py-3 text-base text-white/85 hover:bg-white/5 hover:text-white"
+                aria-current={pathname === link.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`rounded-sm px-3 py-3 text-base transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft ${
+                  active ? "bg-white/8 text-accent-soft" : "text-white/80 hover:bg-white/5 hover:text-white"
+                }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="pt-2">
-            <Button href="/request-a-meeting" className="w-full">
-              Schedule a Meeting
-            </Button>
-          </div>
+          <Button href="/request-a-meeting" className="mt-2 w-full">
+            Schedule a Meeting
+          </Button>
         </nav>
       </div>
     </header>

@@ -14,6 +14,7 @@ import { contactEmail } from "@/lib/data";
 
 /** ISO 3166-1 numeric IDs used by world-atlas */
 const presenceById: Record<string, string> = {
+  "586": "Pakistan",
   "050": "Bangladesh",
   "682": "Saudi Arabia (KSA)",
   "072": "Botswana",
@@ -25,6 +26,7 @@ const presenceById: Record<string, string> = {
 };
 
 const presenceList = [
+  "Pakistan",
   "Bangladesh",
   "KSA",
   "Botswana",

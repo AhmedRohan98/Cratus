@@ -4,6 +4,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { PageHero } from "@/components/PageHero";
 import { PartnerStrip } from "@/components/PartnerStrip";
+import { PresenceMap } from "@/components/PresenceMap";
 import { Section, SectionHeading } from "@/components/Section";
 import { partners, projects } from "@/lib/data";
 
@@ -70,6 +71,8 @@ export default function ProjectsPage() {
           ))}
         </div>
       </Section>
+
+      <PresenceMap />
 
       <CtaBanner
         heading="Let’s discuss your next programme"

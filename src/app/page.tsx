@@ -1,22 +1,12 @@
-﻿import Link from "next/link";
-import { Button } from "@/components/Button";
-import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { FigureStrip } from "@/components/FigureStrip";
 import { Logo } from "@/components/Logo";
-import { PartnerStrip } from "@/components/PartnerStrip";
-import { PresenceMap } from "@/components/PresenceMap";
 import { Section, SectionHeading } from "@/components/Section";
-import { FacilitySection } from "@/components/FacilitySection";
-import { UpdateCard } from "@/components/UpdateCard";
-import { updates } from "@/lib/updates";
 import {
   advancedCards,
   keyFigures,
-  partners,
   platformCards,
   protectionFeatures,
-  reachFigures,
 } from "@/lib/data";
 
 export default function HomePage() {
@@ -44,21 +34,13 @@ export default function HomePage() {
             Critical Infrastructure Protection
           </p>
           <h1 className="fade-up fade-up-delay-2 font-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl">
-            Engineered Enclosures.
-            <br />
-            Intelligent Protection.
+            Engineering the Future of Critical Infrastructure.
           </h1>
           <p className="fade-up fade-up-delay-3 mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-            Cratus designs and manufactures standard, armored and anti-theft
-            cabinets, with integrated real-time monitoring, for telecom towers,
-            energy sites and industrial deployments worldwide.
+            From precision manufacturing to intelligent monitoring
+            and infrastructure protection, Cratus delivers integrated 
+            solutions for an increasingly connected world.
           </p>
-          <div className="fade-up fade-up-delay-3 mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.42s" }}>
-            <Button href="/request-a-meeting">Schedule a Meeting</Button>
-            <Button href="/cabinet-solutions" variant="secondary">
-              Explore Cabinet Solutions
-            </Button>
-          </div>
         </div>
         <div className="pulse-line absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/80 to-transparent" />
       </section>
@@ -123,15 +105,10 @@ export default function HomePage() {
       {/* Advanced protection cards */}
       <Section>
         <FadeIn>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              title="Advanced Protection for Power and Telecom Infrastructure"
-              description="Hardened cabinets and intelligent monitoring, designed as one system for critical outdoor sites."
-            />
-            <Button href="/request-a-meeting" variant="ghost">
-              Schedule a Meeting
-            </Button>
-          </div>
+          <SectionHeading
+            title="Advanced Protection for Power and Telecom Infrastructure"
+            description="Hardened cabinets and intelligent monitoring, designed as one system for critical outdoor sites."
+          />
         </FadeIn>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -145,13 +122,6 @@ export default function HomePage() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                   {card.description}
                 </p>
-                <Link
-                  href={card.href}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-3"
-                >
-                  Learn More
-                  <span aria-hidden>→</span>
-                </Link>
               </article>
             </FadeIn>
           ))}
@@ -173,9 +143,8 @@ export default function HomePage() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {platformCards.map((card, index) => (
             <FadeIn key={card.name} delay={index * 80}>
-              <Link
-                href={card.href}
-                className="block h-full border border-white/15 bg-white/5 p-6 transition hover:border-accent/60 hover:bg-white/10"
+              <article
+                className="h-full border border-white/15 bg-white/5 p-6"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">
                   0{index + 1}
@@ -186,77 +155,11 @@ export default function HomePage() {
                 <p className="mt-3 text-sm leading-relaxed text-white/65">
                   {card.description}
                 </p>
-              </Link>
+              </article>
             </FadeIn>
           ))}
         </div>
       </Section>
-
-      {/* Our reach */}
-      <Section tone="surface">
-        <FadeIn>
-          <SectionHeading
-            eyebrow="Our Reach"
-            title="A company built for critical infrastructure at scale"
-            description="Manufacturing depth, regional partnerships, and multi-year operator relationships across telecom and energy."
-          />
-        </FadeIn>
-        <div className="mt-12">
-          <FadeIn>
-            <FigureStrip figures={reachFigures} />
-          </FadeIn>
-        </div>
-      </Section>
-
-      {/* Trusted operators */}
-      <section className="mesh-bg relative overflow-hidden py-16 md:py-24">
-        <div className="pointer-events-none absolute inset-0 opacity-40">
-          <div className="absolute left-1/2 top-0 h-48 w-[36rem] -translate-x-1/2 rounded-full bg-brand-red/15 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
-          <FadeIn>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-red">
-                Trust
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                Trusted by the Region&apos;s Leading Operators
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
-                Multi-year frame agreements with Telenor, Jazz, PTCL, Engro
-                Enfrashare, edotco, Huawei, Infralectric, REON Energy and ATL.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-
-        <FadeIn delay={120}>
-          <div className="relative mt-12 md:mt-16">
-            <PartnerStrip partners={partners} />
-          </div>
-        </FadeIn>
-      </section>
-
-      <PresenceMap />
-
-      <FacilitySection />
-
-      <Section id="updates" tone="surface" className="scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <SectionHeading
-            title="Cratus Updates"
-            description="Product stories, photo galleries, news and events from Cratus."
-          />
-          <Button href="/updates" variant="ghost">View all updates</Button>
-        </div>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {updates.slice(0, 3).map((update) => (
-            <li key={update.slug}><UpdateCard update={update} /></li>
-          ))}
-        </ul>
-      </Section>
-
-      <CtaBanner />
     </>
   );
 }

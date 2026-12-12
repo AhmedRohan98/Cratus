@@ -1,32 +1,78 @@
+type SolutionProduct = {
+  title: string;
+  description: string;
+  specs: readonly (readonly [label: string, value: string])[];
+};
+
+export type SolutionPageData = {
+  title: string;
+  description: string;
+  products: readonly SolutionProduct[];
+};
+
 export const solutionPages = {
   "radio-solutions": {
     title: "Radio Solutions",
-    eyebrow: "Cabinet Solutions",
-    description:
-      "Enclosure and mounting solutions built for radio network sites, protecting RF equipment and power systems in demanding outdoor environments.",
-    body: "Cratus supports radio deployments with hardened cabinets, power protection and site-ready configurations for towers, rooftops and remote radio locations.",
+    description: "Pole-mounted protection for outdoor remote radio units (RRUs), with airflow and access to service connections.",
+    products: [
+      {
+        title: "RRU Anti-Theft Cage",
+        description: "A clamshell cage built to fit each radio model and secure it to the pole. The open frame allows airflow and gives technicians front access to the ports and optical module.",
+        specs: [
+          ["Fit", "Built for each RRU model"],
+          ["Construction", "Powder-coated, corrosion-resistant steel"],
+          ["Airflow", "Open round-bar frame"],
+          ["Service access", "Front access to ports and optical module"],
+          ["Installation", "Designed for installation without interrupting service"],
+          ["Locking", "Two 4-digit locks in 304 stainless steel"],
+        ],
+      },
+    ],
   },
   "smart-city": {
     title: "Smart City",
-    eyebrow: "Cabinet Solutions",
-    description:
-      "Secure outdoor cabinets for smart city infrastructure, from connected street assets to distributed sensing and communications nodes.",
-    body: "Urban deployments need compact footprints, theft resistance and reliable monitoring. Cratus cabinets are engineered for public-realm and municipal network sites.",
+    description: "Outdoor enclosures that protect the power and equipment behind connected street infrastructure.",
+    products: [
+      {
+        title: "Pole-Mounted Smart City Enclosure",
+        description: "A compact, all-weather enclosure that mounts on a street pole and ventilates the equipment inside.",
+        specs: [
+          ["Mounting", "Street pole"],
+          ["Installation", "Outdoor, all-weather design"],
+          ["Cooling", "Ventilation fans"],
+          ["Footprint", "Compact enclosure for street-level equipment"],
+          ["Tamper detection", "Vibration sensors"],
+          ["Ingress protection", "IP55"],
+        ],
+      },
+      {
+        title: "Anti-Theft Critical Equipment Cabinet",
+        description: "A cabinet with six layers of reinforced construction for sites where critical equipment needs added physical protection.",
+        specs: [
+          ["Physical protection", "Drill, hammer and fire resistance"],
+          ["Access control", "Smart lock"],
+          ["Tamper detection", "Vibration sensors"],
+          ["Ingress protection", "IP55"],
+        ],
+      },
+    ],
   },
   fibers: {
     title: "Fibers",
-    eyebrow: "Cabinet Solutions",
-    description:
-      "Fiber distribution and termination cabinets for FTTH and last-mile broadband, designed for outdoor street-side and premises installs.",
-    body: "From splitter and patch layouts to weatherproof, anti-theft reinforced enclosures, Cratus fiber cabinets keep optical networks protected and field-serviceable.",
+    description: "Outdoor fiber distribution and termination cabinets for fiber-to-the-home (FTTH) networks.",
+    products: [
+      {
+        title: "Cratus 144-Core FTTH Outdoor Cabinet",
+        description: "A compact cabinet that organizes fiber termination and splicing in one enclosure. The steel housing and three-point lock protect the equipment in outdoor installations.",
+        specs: [
+          ["Termination capacity", "144 fiber cores"],
+          ["Splice management", "6 dedicated splice trays"],
+          ["Construction", "Powder-coated galvanized steel"],
+          ["Locking", "Three-point lock"],
+          ["Ingress protection", "IP65"],
+          ["Installation", "Outdoor FTTH distribution"],
+        ],
+      },
+    ],
   },
-  rru: {
-    title: "RRU",
-    eyebrow: "Cabinet Solutions",
-    description:
-      "Protective enclosure solutions for remote radio units and associated power assets at distributed antenna and tower sites.",
-    body: "Cratus RRU-focused cabinets help operators secure radios, batteries and supporting electronics while simplifying install and maintenance access.",
-  },
-} as const;
-
-export type SolutionPageSlug = keyof typeof solutionPages;
+} satisfies Record<string, SolutionPageData>;

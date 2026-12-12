@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { formatUpdateDate, updates } from "@/lib/updates";
 
 type UpdatePageProps = { params: Promise<{ slug: string }> };
@@ -17,7 +18,30 @@ export async function generateMetadata({ params }: UpdatePageProps): Promise<Met
   return { title: update.title, description: update.summary };
 }
 
-export default async function UpdatePage({ params }: UpdatePageProps) {
+function UpdatePageFallback() {
+  return (
+    <article className="bg-surface pb-16 md:pb-24" aria-hidden>
+      <header className="mesh-bg pt-28 pb-12 text-white md:pt-36 md:pb-16">
+        <div className="mx-auto max-w-4xl px-5 lg:px-8">
+          <div className="h-4 w-28 rounded-sm bg-white/15" />
+          <div className="mt-7 h-4 w-24 rounded-sm bg-accent-soft/40" />
+          <div className="mt-4 h-12 max-w-xl rounded-sm bg-white/15 md:h-16" />
+          <div className="mt-4 h-5 max-w-2xl rounded-sm bg-white/10" />
+        </div>
+      </header>
+      <div className="mx-auto max-w-4xl px-5 pt-8 lg:px-8">
+        <div className="aspect-video rounded-xl border border-line bg-mist/60" />
+        <div className="mx-auto mt-8 max-w-2xl space-y-3">
+          <div className="h-4 rounded-sm bg-mist" />
+          <div className="h-4 w-11/12 rounded-sm bg-mist" />
+          <div className="h-4 w-4/5 rounded-sm bg-mist" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+async function UpdateContent({ params }: UpdatePageProps) {
   const { slug } = await params;
   const update = updates.find((entry) => entry.slug === slug);
   if (!update) notFound();
@@ -54,6 +78,11 @@ export default async function UpdatePage({ params }: UpdatePageProps) {
         </div>
         <div className="mx-auto mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-steel">
           {update.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {update.sourceUrl && (
+            <a href={update.sourceUrl} className="inline-flex rounded-sm text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              View the original LinkedIn post
+            </a>
+          )}
         </div>
         {update.gallery && update.gallery.length > 0 && (
           <section className="mt-10">
@@ -72,5 +101,13 @@ export default async function UpdatePage({ params }: UpdatePageProps) {
         )}
       </div>
     </article>
+  );
+}
+
+export default function UpdatePage({ params }: UpdatePageProps) {
+  return (
+    <Suspense fallback={<UpdatePageFallback />}>
+      <UpdateContent params={params} />
+    </Suspense>
   );
 }

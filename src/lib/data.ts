@@ -11,27 +11,28 @@ export type NavLink = {
 };
 
 export const cabinetSolutionLinks = [
-  { href: "/cabinet-solutions/monitor", label: "Monitoring", description: "Live alerts and remote site management" },
-  { href: "/cabinet-solutions/radio-solutions", label: "Radio Solutions", description: "Enclosures and mounts for radio sites" },
+  { href: "/cabinet-solutions/monitor", label: "Cratus MONITOR", description: "Live alerts and remote site management" },
+  { href: "/cabinet-solutions/radio-solutions", label: "Radio Solutions", description: "Enclosures and mounts for radio sites and remote radio units" },
   { href: "/cabinet-solutions/smart-city", label: "Smart City", description: "Secure cabinets for connected public infrastructure" },
   { href: "/cabinet-solutions/fibers", label: "Fibers", description: "Fiber distribution and last-mile broadband" },
-  { href: "/cabinet-solutions/rru", label: "RRU", description: "Protection for remote radio units" },
 ] as const satisfies readonly NavChild[];
 
 export const navLinks: readonly NavLink[] = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/team", label: "Our Team" },
-  {
-    href: "/cabinet-solutions",
-    label: "Our Solutions",
-    children: cabinetSolutionLinks,
-  },
+  { href: "/cabinet-solutions", label: "Our Solutions", children: cabinetSolutionLinks },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/updates", label: "News Room" },
+  { href: "/cratus-facility", label: "Cratus Facility" },
   { href: "/contact", label: "Contact" },
-];
+] as const;
+
+export const footerLinks = [
+  { href: "/about", label: "About Us" },
+  { href: "/team", label: "Our Team" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/request-a-meeting", label: "Schedule a Meeting" },
+] as const;
 
 export const keyFigures = [
   { value: 9, suffix: "+", label: "Years of Experience" },

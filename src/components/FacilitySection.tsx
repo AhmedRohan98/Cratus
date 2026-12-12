@@ -12,9 +12,7 @@ export function FacilitySection() {
     <Section id="facility" className="scroll-mt-20 overflow-hidden">
       <FadeIn>
         <SectionHeading
-          eyebrow="Cratus Facility"
-          title="Built where the work happens"
-          description="From the Islamabad manufacturing floor, cabinets move through fabrication, joinery and inspection before they reach the sites that keep networks running."
+          title="Inside the Islamabad facility"
         />
       </FadeIn>
 
