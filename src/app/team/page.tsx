@@ -66,12 +66,6 @@ export default function TeamPage() {
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-xl border border-line bg-surface-elevated px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <h2 className="font-display text-xl font-semibold text-steel sm:text-2xl">
-              Want to join the team?
-            </h2>
-            <Button href="/contact" className="shrink-0">Contact us</Button>
-          </div>
         </div>
       </Section>
     </>
