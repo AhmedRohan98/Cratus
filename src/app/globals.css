@@ -121,6 +121,43 @@ body {
   animation: kenBurns 18s ease-out forwards;
 }
 
+@keyframes heroFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-slide-in {
+  animation: heroFadeInLeft 0.85s ease both;
+}
+
+.hero-tag-in {
+  animation: heroFadeInUp 0.75s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-in,
+  .hero-tag-in {
+    animation: none;
+  }
+}
+
 @keyframes pulseLine {
   0%,
   100% {

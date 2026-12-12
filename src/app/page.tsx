@@ -1,5 +1,6 @@
 import { FadeIn } from "@/components/FadeIn";
 import { FigureStrip } from "@/components/FigureStrip";
+import { HeroCabinet } from "@/components/HeroCabinet";
 import { Logo } from "@/components/Logo";
 import { Section, SectionHeading } from "@/components/Section";
 import {
@@ -15,7 +16,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="mesh-bg relative min-h-[100svh] overflow-hidden text-white">
         <div
-          className="hero-media absolute inset-0 opacity-35"
+          className="hero-media absolute inset-0 opacity-25"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1513828583688-c898282700f4?auto=format&fit=crop&w=2400&q=80')",
@@ -23,24 +24,28 @@ export default function HomePage() {
             backgroundPosition: "center",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-steel-deep via-steel-deep/88 to-steel-deep/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-steel-deep via-steel-deep/90 to-steel-deep/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-steel-deep via-transparent to-steel-deep/40" />
 
-        <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-36 lg:justify-center lg:px-8 lg:pb-24">
-          <div className="fade-up">
-            <Logo linked={false} size="lg" />
+        <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-end gap-10 px-5 pb-16 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8 lg:px-8 lg:pb-20 lg:pt-28">
+          <div className="relative z-10">
+            <div className="fade-up">
+              <Logo linked={false} size="lg" />
+            </div>
+            <p className="fade-up fade-up-delay-1 mt-8 text-xs font-semibold uppercase tracking-[0.28em] text-accent-soft">
+              Critical Infrastructure Protection
+            </p>
+            <h1 className="fade-up fade-up-delay-2 font-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl">
+              Engineering the Future of Critical Infrastructure.
+            </h1>
+            <p className="fade-up fade-up-delay-3 mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+              From precision manufacturing to intelligent monitoring
+              and infrastructure protection, Cratus delivers integrated
+              solutions for an increasingly connected world.
+            </p>
           </div>
-          <p className="fade-up fade-up-delay-1 mt-8 text-xs font-semibold uppercase tracking-[0.28em] text-accent-soft">
-            Critical Infrastructure Protection
-          </p>
-          <h1 className="fade-up fade-up-delay-2 font-display mt-5 max-w-4xl text-5xl font-semibold leading-[0.98] tracking-tight md:text-7xl">
-            Engineering the Future of Critical Infrastructure.
-          </h1>
-          <p className="fade-up fade-up-delay-3 mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-            From precision manufacturing to intelligent monitoring
-            and infrastructure protection, Cratus delivers integrated 
-            solutions for an increasingly connected world.
-          </p>
+
+          <HeroCabinet />
         </div>
         <div className="pulse-line absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/80 to-transparent" />
       </section>
