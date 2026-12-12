@@ -400,7 +400,6 @@ export type TeamMember = {
   name: string;
   role: string;
   bio: string;
-  image: string;
   featured: boolean;
   socials?: {
     linkedin?: string;
@@ -417,7 +416,6 @@ export const teamMembers: TeamMember[] = [
     name: "Adnan S.",
     role: "Co-Founder and CEO",
     bio: "Leads Cratus strategy, partnerships, and growth across manufacturing and critical infrastructure protection.",
-    image: "https://i.pravatar.cc/320?img=12",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/adnan-s-74652365/" },
   },
@@ -426,7 +424,6 @@ export const teamMembers: TeamMember[] = [
     name: "Majid Hussain Sheikh",
     role: "COO",
     bio: "Owns day-to-day operations, manufacturing throughput, and delivery of large-scale cabinet programmes.",
-    image: "https://i.pravatar.cc/320?img=33",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/majid-hussain-sheikh/" },
   },
@@ -435,7 +432,6 @@ export const teamMembers: TeamMember[] = [
     name: "Junaid Aslam Khan",
     role: "CCO",
     bio: "Drives commercial strategy, operator relationships, and multi-year frame agreements with infrastructure partners.",
-    image: "https://i.pravatar.cc/320?img=15",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/junaidaslamkhan/" },
   },
@@ -444,7 +440,6 @@ export const teamMembers: TeamMember[] = [
     name: "Farhan Mehdi",
     role: "VP - Products & Innovation",
     bio: "Shapes the Cratus product platform, from enclosure systems to monitoring and security innovation.",
-    image: "https://i.pravatar.cc/320?img=68",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/farhan-mehdi-7b8405295/" },
   },
@@ -453,7 +448,6 @@ export const teamMembers: TeamMember[] = [
     name: "Muhammad Salman Afzal Khan",
     role: "VP Growth - MENA",
     bio: "Leads market expansion and partner growth across the Middle East and North Africa.",
-    image: "https://i.pravatar.cc/320?img=52",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/muhammadsalmanafzalkhan/" },
   },
@@ -462,7 +456,6 @@ export const teamMembers: TeamMember[] = [
     name: "Salman Khalili",
     role: "SVP - Commercial & Business Growth",
     bio: "Builds commercial pipelines and business growth across telecom, energy, and industrial accounts.",
-    image: "https://i.pravatar.cc/320?img=11",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/salman-khalili-a79191161/" },
   },
@@ -471,7 +464,6 @@ export const teamMembers: TeamMember[] = [
     name: "Hammad Rabbani",
     role: "Director Finance",
     bio: "Oversees financial planning, controls, and commercial discipline across Cratus operations.",
-    image: "https://i.pravatar.cc/320?img=60",
     featured: true,
     socials: { linkedin: "https://www.linkedin.com/in/hammad-rabbani-fca-1a93a815/" },
   },

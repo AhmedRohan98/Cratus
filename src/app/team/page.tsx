@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { TeamPortrait } from "@/components/TeamPortrait";
 import { teamMembers, type TeamMember } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -12,24 +10,17 @@ export const metadata: Metadata = {
 };
 
 function TeamProfile({ member }: { member: TeamMember }) {
-  const initials = member.name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((name) => name[0])
-    .join("");
   const linkedin = member.socials?.linkedin;
 
   return (
-    <article className="grid h-full grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-4 rounded-xl border border-line bg-surface-elevated p-5 shadow-sm sm:gap-x-5 sm:p-6">
-      <TeamPortrait key={member.image} src={member.image} initials={initials} />
-      <header className="self-center">
+    <article className="flex h-full flex-col rounded-xl border border-line bg-surface-elevated p-5 shadow-sm sm:p-6">
+      <header>
         <h3 className="font-display text-xl leading-tight font-semibold text-steel sm:text-2xl">
           {member.name}
         </h3>
         <p className="mt-1 text-sm leading-snug font-semibold text-accent">{member.role}</p>
       </header>
-      <div className="col-span-full border-t border-line/60 pt-4 sm:col-start-2">
+      <div className="mt-4 border-t border-line/60 pt-4">
         <p className="text-sm leading-relaxed text-muted">{member.bio}</p>
         {linkedin && /^https:\/\/(?:[a-z]+\.)?linkedin\.com\//i.test(linkedin) ? (
           <a
@@ -65,7 +56,6 @@ export default function TeamPage() {
               </li>
             ))}
           </ul>
-
         </div>
       </Section>
     </>
