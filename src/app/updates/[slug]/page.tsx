@@ -79,8 +79,15 @@ async function UpdateContent({ params }: UpdatePageProps) {
         <div className="mx-auto mt-8 max-w-2xl space-y-4 text-base leading-relaxed text-steel">
           {update.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           {update.sourceUrl && (
-            <a href={update.sourceUrl} className="inline-flex rounded-sm text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+            <a
+              href={update.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
               View the original LinkedIn post
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
         </div>

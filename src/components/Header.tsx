@@ -84,15 +84,16 @@ function SolutionsDropdown({
       <div
         id={panelId}
         hidden={!open}
-        className={mobile ? "px-1 pt-2 pb-1" : "absolute top-full left-1/2 z-50 w-120 -translate-x-1/2 pt-3"}
+        className={mobile ? "px-1 pt-2 pb-1" : "absolute top-full left-1/2 z-50 w-132 -translate-x-1/2 pt-2.5"}
       >
-        <ul className={`grid gap-1.5 rounded-xl border border-white/12 bg-steel-deep p-2 ${
-          mobile ? "bg-white/4" : "grid-cols-2 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+        <ul className={`grid gap-1 rounded-2xl border border-white/15 bg-steel-deep ${
+          mobile ? "p-2" : "grid-cols-2 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
         }`}>
-          {link.children?.map((destination) => {
+          {link.children?.map((destination, index) => {
+            const first = index === 0;
             const selected = pathname === destination.href;
             return (
-              <li key={destination.href}>
+              <li key={destination.href} className="first:col-span-full first:mb-1">
                 <Link
                   href={destination.href}
                   aria-current={selected ? "page" : undefined}
@@ -100,17 +101,21 @@ function SolutionsDropdown({
                     setMode("closed");
                     onSelect?.();
                   }}
-                  className={`group flex h-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft hover:bg-white/8 ${selected ? "ring-1 ring-inset ring-accent-soft/60" : ""}`}
+                  className={`group relative flex h-full items-center gap-3 rounded-xl text-white transition-colors focus-visible:outline-2 focus-visible:outline-accent-soft ${
+                    first
+                      ? "justify-center border border-accent-soft/30 bg-accent/15 px-9 py-4 text-center hover:border-accent-soft/65 hover:bg-accent/25"
+                      : "min-h-17 justify-between px-3.5 py-3 hover:bg-white/8"
+                  } ${selected ? "ring-1 ring-inset ring-accent-soft/70" : ""}`}
                 >
                   <span>
-                    <span className={`block text-sm font-semibold ${selected ? "text-accent-soft" : ""}`}>
+                    <span className={`block font-semibold leading-snug ${first ? "font-display text-base" : "text-sm"} ${selected ? "text-accent-soft" : ""}`}>
                       {destination.label}
                     </span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-white/65">
+                    <span className="mt-1 block text-xs leading-snug text-white/70">
                       {destination.description}
                     </span>
                   </span>
-                  <span aria-hidden="true" className={`shrink-0 text-accent-soft ${selected ? "" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
+                  <span aria-hidden="true" className={`shrink-0 text-accent-soft motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 ${first ? "absolute right-3.5" : ""} ${first || selected ? "" : "opacity-55 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
                     →
                   </span>
                 </Link>

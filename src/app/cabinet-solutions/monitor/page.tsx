@@ -1,17 +1,16 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { CabinetReveal } from "@/components/CabinetReveal";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/Section";
-import { cabinets, platformCards } from "@/lib/data";
+import { platformCards } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Cratus MONITOR",
   description:
-    "Cratus MONITOR is an intelligent dashboard for real-time security and power management across protected critical infrastructure sites. Explore the Cratus protection platform and cabinet range.",
+    "Cratus MONITOR is an intelligent dashboard for real-time security and power management across protected critical infrastructure sites.",
 };
 
 const capabilities = [
@@ -116,17 +115,6 @@ export default function MonitorPage() {
             </FadeIn>
           ))}
         </div>
-      </Section>
-
-      <Section tone="surface">
-        <FadeIn>
-          <SectionHeading
-            eyebrow="Enclosure Range"
-            title="Comprehensive cabinet solutions"
-            description="Reliable power distribution and battery backup, rapid deployment formats, and purpose-built fiber enclosures, adaptable to every infrastructure requirement."
-          />
-        </FadeIn>
-        <CabinetReveal cabinets={cabinets} />
       </Section>
 
       <CtaBanner

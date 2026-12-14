@@ -11,6 +11,7 @@ export type NavLink = {
 };
 
 export const cabinetSolutionLinks = [
+  { href: "/cabinet-solutions", label: "Comprehensive Cabinets Solution", description: "Explore the full range of Cratus cabinets" },
   { href: "/cabinet-solutions/monitor", label: "Cratus MONITOR", description: "Live alerts and remote site management" },
   { href: "/cabinet-solutions/radio-solutions", label: "Radio Solutions", description: "Enclosures and mounts for radio sites and remote radio units" },
   { href: "/cabinet-solutions/smart-city", label: "Smart City", description: "Secure cabinets for connected public infrastructure" },
@@ -22,7 +23,7 @@ export const navLinks: readonly NavLink[] = [
   { href: "/cabinet-solutions", label: "Our Solutions", children: cabinetSolutionLinks },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/updates", label: "News Room" },
+  { href: "/updates", label: "Latest from Cratus" },
   { href: "/cratus-facility", label: "Cratus Facility" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -227,6 +228,7 @@ export const services = [
 export const projects = [
   {
     client: "Telenor Pakistan",
+    logos: ["/partners/telenor.webp"],
     title: "Standard & Anti-Theft Battery Cabinets",
     status: "Active since 2019",
     brief:
@@ -235,6 +237,7 @@ export const projects = [
   },
   {
     client: "Jazz Pakistan",
+    logos: ["/partners/jazz.webp"],
     title: "Anti-Theft Battery Cabinets",
     status: "Active since 2019",
     brief:
@@ -243,6 +246,7 @@ export const projects = [
   },
   {
     client: "PTCL-Ufone Pakistan",
+    logos: ["/partners/ptcl.webp", "/partners/ufone.webp"],
     title: "Anti-Theft Cabinets",
     status: "Active since 2022",
     brief:
@@ -251,6 +255,7 @@ export const projects = [
   },
   {
     client: "Engro Enfrashare",
+    logos: ["/partners/enfrashare.webp"],
     title: "Armored Battery & Power Cabinets",
     status: "Active since 2022",
     brief:
@@ -259,6 +264,7 @@ export const projects = [
   },
   {
     client: "edotco Pakistan",
+    logos: ["/partners/edotco.webp"],
     title: "Armored Anti-Theft Cabinets",
     status: "Active",
     brief:
@@ -267,6 +273,7 @@ export const projects = [
   },
   {
     client: "Huawei Pakistan",
+    logos: ["/partners/huawei.webp"],
     title: "Theft Resistance Cabinets",
     status: "Active",
     brief:
@@ -275,6 +282,7 @@ export const projects = [
   },
   {
     client: "Infralectric",
+    logos: ["/partners/infralectric.webp"],
     title: "Anti-Theft Cabinets",
     status: "Active since 2022",
     brief:
@@ -283,6 +291,7 @@ export const projects = [
   },
   {
     client: "REON Energy",
+    logos: ["/partners/reon.webp"],
     title: "Standard & Anti-Theft Cabinets",
     status: "Active since 2022",
     brief:
@@ -291,6 +300,7 @@ export const projects = [
   },
   {
     client: "ATL Pakistan",
+    logos: ["/partners/atl.webp"],
     title: "Standard Battery & Power Cabinets",
     status: "Active since 2022",
     brief: "Supply of standard battery and power cabinets for critical sites.",
@@ -398,6 +408,7 @@ export const contactEmail = "Info@cratus.uk";
 export type TeamMember = {
   id: string;
   name: string;
+  portrait?: string;
   role: string;
   bio: string;
   featured: boolean;
@@ -414,6 +425,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "1",
     name: "Adnan S.",
+    portrait: "/team/adnan-s.jpg",
     role: "Co-Founder and CEO",
     bio: "Leads Cratus strategy, partnerships, and growth across manufacturing and critical infrastructure protection.",
     featured: true,
@@ -422,6 +434,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "2",
     name: "Majid Hussain Sheikh",
+    portrait: "/team/majid-hussain-sheikh.jpg",
     role: "COO",
     bio: "Owns day-to-day operations, manufacturing throughput, and delivery of large-scale cabinet programmes.",
     featured: true,
@@ -430,6 +443,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "3",
     name: "Junaid Aslam Khan",
+    portrait: "/team/junaid-aslam-khan.jpg",
     role: "CCO",
     bio: "Drives commercial strategy, operator relationships, and multi-year frame agreements with infrastructure partners.",
     featured: true,
@@ -438,6 +452,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "4",
     name: "Farhan Mehdi",
+    portrait: "/team/farhan-mehdi.jpg",
     role: "VP - Products & Innovation",
     bio: "Shapes the Cratus product platform, from enclosure systems to monitoring and security innovation.",
     featured: true,
@@ -446,6 +461,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "5",
     name: "Muhammad Salman Afzal Khan",
+    portrait: "/team/muhammad-salman-afzal-khan.jpg",
     role: "VP Growth - MENA",
     bio: "Leads market expansion and partner growth across the Middle East and North Africa.",
     featured: true,
@@ -454,6 +470,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "6",
     name: "Salman Khalili",
+    portrait: "/team/salman-khalili.jpg",
     role: "SVP - Commercial & Business Growth",
     bio: "Builds commercial pipelines and business growth across telecom, energy, and industrial accounts.",
     featured: true,
@@ -462,6 +479,7 @@ export const teamMembers: TeamMember[] = [
   {
     id: "7",
     name: "Hammad Rabbani",
+    portrait: "/team/hammad-rabbani.jpg",
     role: "Director Finance",
     bio: "Oversees financial planning, controls, and commercial discipline across Cratus operations.",
     featured: true,

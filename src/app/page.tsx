@@ -1,10 +1,14 @@
+import Image from "next/image";
+import { Button } from "@/components/Button";
 import { FadeIn } from "@/components/FadeIn";
 import { FigureStrip } from "@/components/FigureStrip";
+import { PresenceMap } from "@/components/PresenceMap";
 import { HeroCabinet } from "@/components/HeroCabinet";
 import { Logo } from "@/components/Logo";
 import { Section, SectionHeading } from "@/components/Section";
 import {
   advancedCards,
+  facilityImages,
   keyFigures,
   platformCards,
   protectionFeatures,
@@ -165,6 +169,29 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
+      <Section tone="surface">
+        <article className="grid overflow-hidden rounded-xl border border-line bg-surface-elevated md:grid-cols-2">
+          <div className="relative aspect-video md:aspect-auto">
+            <Image
+              src={facilityImages[0].src}
+              alt={facilityImages[0].alt}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-6 md:p-10">
+            <h2 className="font-display text-2xl font-semibold text-steel md:text-3xl">Cratus Facility</h2>
+            <p className="mt-3 max-w-md leading-relaxed text-muted">
+              Designed, fabricated, assembled and tested in Islamabad. 100,000 sq. ft. built for telecom infrastructure.
+            </p>
+            <Button href="/cratus-facility" variant="ghost" className="mt-5">
+              Explore the facility
+            </Button>
+          </div>
+        </article>
+      </Section>
+      <PresenceMap />
     </>
   );
 }

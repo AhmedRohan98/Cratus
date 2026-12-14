@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Button } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FadeIn } from "@/components/FadeIn";
 import { PageHero } from "@/components/PageHero";
 import { PartnerStrip } from "@/components/PartnerStrip";
-import { PresenceMap } from "@/components/PresenceMap";
 import { Section, SectionHeading } from "@/components/Section";
 import { partners, projects } from "@/lib/data";
 
@@ -25,19 +25,19 @@ export default function ProjectsPage() {
         <Button href="/request-a-meeting">Schedule a Meeting</Button>
       </PageHero>
 
-      <Section tone="surface">
-        <FadeIn>
+      <section className="relative isolate overflow-hidden bg-steel-deep px-5 py-16 md:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 opacity-30">
+          <PartnerStrip partners={partners} showCta={false} />
+        </div>
+        <FadeIn className="flex justify-center">
           <SectionHeading
+            light
+            align="center"
             eyebrow="Partners"
             title="Trusted across telecom and energy"
           />
         </FadeIn>
-        <FadeIn delay={80}>
-          <div className="mt-8">
-            <PartnerStrip partners={partners} showCta={false} variant="panel" />
-          </div>
-        </FadeIn>
-      </Section>
+      </section>
 
       <Section>
         <FadeIn>
@@ -57,6 +57,19 @@ export default function ProjectsPage() {
                   </p>
                   <p className="text-xs text-muted">{project.status}</p>
                 </div>
+                <div className="mt-5 flex h-17 items-center gap-5 border-b border-line/70 pb-3">
+                  {project.logos.map((logo) => (
+                    <div key={logo} className="relative h-full w-32 min-w-0">
+                      <Image
+                        src={logo}
+                        alt=""
+                        fill
+                        unoptimized
+                        className="object-contain object-left"
+                      />
+                    </div>
+                  ))}
+                </div>
                 <h3 className="font-display mt-4 text-xl font-semibold text-steel">
                   {project.client}
                 </h3>
@@ -71,8 +84,6 @@ export default function ProjectsPage() {
           ))}
         </div>
       </Section>
-
-      <PresenceMap />
 
       <CtaBanner
         heading="Let’s discuss your next programme"

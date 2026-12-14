@@ -17,24 +17,25 @@ export type Update = {
   gallery?: readonly UpdateImage[];
 };
 
-// Keep the inauguration first. Dates use YYYY-MM-DD.
-export const updates: readonly Update[] = [
-  {
-    slug: "cratus-inauguration",
-    category: "Event",
-    title: "Cratus inauguration",
-    summary:
-      "Marking the formal opening of the Cratus manufacturing facility with partners and leadership on site.",
-    cover: {
-      src: "/updates/inauguration.jpg",
-      alt: "Ribbon cutting at the Cratus facility inauguration",
-    },
-    coverFit: "cover",
-    body: [
-      "Cratus marked the inauguration of its manufacturing facility with partners, leadership and guests on site. The ceremony celebrated the company's commitment to building secure outdoor cabinets for telecom and energy infrastructure from a purpose-built production base.",
-      "The facility supports in-house fabrication, quality assurance and large-scale rollouts, bringing design, welding, assembly and testing under one roof so cabinets leave ready for field deployment.",
-    ],
+const inauguration: Update = {
+  slug: "cratus-inauguration",
+  category: "Event",
+  title: "Cratus inauguration",
+  summary:
+    "Marking the formal opening of the Cratus manufacturing facility with partners and leadership on site.",
+  cover: {
+    src: "/updates/inauguration.jpg",
+    alt: "Ribbon cutting at the Cratus facility inauguration",
   },
+  coverFit: "cover",
+  body: [
+    "Cratus marked the inauguration of its manufacturing facility with partners, leadership and guests on site. The ceremony celebrated the company's commitment to building secure outdoor cabinets for telecom and energy infrastructure from a purpose-built production base.",
+    "The facility supports in-house fabrication, quality assurance and large-scale rollouts, bringing design, welding, assembly and testing under one roof so cabinets leave ready for field deployment.",
+  ],
+};
+
+// Dates are the publication dates of the original posts, in YYYY-MM-DD.
+const datedUpdates: (Update & { date: string })[] = [
   {
     slug: "ptcl-facility-visit",
     category: "Event",
@@ -84,6 +85,76 @@ export const updates: readonly Update[] = [
       "Cratus opened its Africa Tech Festival exhibition at booth C-100 in Cape Town. Farhan Mehdi and Salman Khalili met attendees and demonstrated how the company’s cabinets and monitoring tools help protect telecom and energy sites.",
     ],
   },
+  {
+    slug: "ist-facility-visit",
+    category: "Event",
+    title: "Institute of Space Technology visits Cratus",
+    summary: "Researchers and engineers discussed collaboration on automation, materials and manufacturing.",
+    cover: { src: "/updates/ist-facility-visit.jpg", alt: "Visitors from the Institute of Space Technology with the Cratus team on the factory floor" },
+    coverFit: "cover",
+    date: "2026-07-21",
+    sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7485297515437752321",
+    body: [
+      "Cratus showed the visiting team its anti-theft smart cabinets and precision sheet-metal operations. The discussion explored where academic research could help solve manufacturing problems, including materials development and automation.",
+    ],
+  },
+  {
+    slug: "talkpool-facility-visit",
+    category: "Event",
+    title: "Talkpool visits the Cratus manufacturing facility",
+    summary: "Teams from Talkpool AG and Talkpool Pakistan toured Cratus’s fabrication and enclosure operations.",
+    cover: { src: "/updates/talkpool-facility-visit.jpg", alt: "Talkpool and Cratus representatives standing beside cabinets on the factory floor" },
+    coverFit: "cover",
+    date: "2026-06-30",
+    sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7477681245196468224",
+    body: [
+      "Cratus hosted Magnus Sparrholm, Faraz Zafar and Sheldon Godinho. The visit covered precision sheet-metal fabrication, anti-theft smart cabinets and custom enclosures for large telecom deployments.",
+    ],
+  },
+  {
+    slug: "circular-energy-facility-visit",
+    category: "Event",
+    title: "Circular Energy tours the Cratus factory",
+    summary: "Circular Energy’s Ahmed Khan visited to learn about precision fabrication and custom enclosures for energy infrastructure.",
+    cover: { src: "/updates/circular-energy-facility-visit.jpg", alt: "Circular Energy and Cratus representatives inside the factory" },
+    coverFit: "cover",
+    date: "2026-06-23",
+    sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7475075118709379073",
+    body: [
+      "Cratus welcomed Ahmed Khan, Circular Energy’s director of technology and operations. The tour covered local sheet-metal fabrication and how Cratus designs and manufactures enclosures for demanding operating conditions.",
+    ],
+  },
+  {
+    slug: "engro-deodar-equipment-inauguration",
+    category: "Event",
+    title: "Engro and Deodar visit for the Cratus equipment inauguration",
+    summary: "Engro Group and Deodar Digital Infrastructure joined Cratus at its Humak facility to mark the commissioning of new manufacturing equipment.",
+    cover: { src: "/facility/fabrication.jpg", alt: "Cabinet fabrication at the Cratus manufacturing facility" },
+    coverFit: "cover",
+    date: "2026-05-04",
+    sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7457060962563497986",
+    body: [
+      "Cratus hosted leaders from Engro Group and Deodar Digital Infrastructure at its Humak facility in Islamabad. The visit included the inauguration of newly commissioned manufacturing equipment.",
+    ],
+  },
+  {
+    slug: "mwc-barcelona-2026",
+    category: "Event",
+    title: "Cratus at MWC Barcelona 2026",
+    summary: "Cratus wrapped up the week in Barcelona with new industry connections and conversations about telecom security.",
+    cover: { src: "/updates/mwc-barcelona-2026.png", alt: "Cratus at MWC, innovating the future of telecom infrastructure" },
+    coverFit: "cover",
+    date: "2026-03-06",
+    sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7435609013217714176",
+    body: [
+      "At MWC Barcelona 2026, the Cratus team met with industry peers and prospective partners to discuss telecom security and infrastructure. The company’s event recap highlighted those conversations and the relationships established during the week.",
+    ],
+  },
+];
+
+export const updates: readonly Update[] = [
+  inauguration,
+  ...datedUpdates.toSorted((a, b) => b.date.localeCompare(a.date)),
 ];
 
 export function formatUpdateDate(date: string) {
